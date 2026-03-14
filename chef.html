@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Văn Hải — Bếp Trưởng Điều Hành · HAIWAVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#0c0906; --ink2:#110d08; --ink3:#0e0a06;
+  --cream:#f4ede0; --cream2:#ede3d0;
+  --gold:#c9a96e; --gold2:#e8c98a; --gold3:#a07840;
+  --wine:#6b1a2a; --wine2:#8b2235;
+  --muted:rgba(244,237,224,.5); --muted2:rgba(244,237,224,.28);
+  --border:rgba(201,169,110,.16); --border2:rgba(201,169,110,.32);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none}
+
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(201,169,110,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .25s}
+.grain{position:fixed;inset:-200%;width:400%;height:400%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.55;animation:grain .5s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-1%,2%)}50%{transform:translate(2%,-1%)}75%{transform:translate(-1%,1%)}100%{transform:translate(1%,-2%)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:26px 64px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(12,9,6,.9),transparent);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:all .4s}
+nav.scrolled{background:rgba(12,9,6,.96);border-bottom-color:var(--border)}
+.nav-home{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:4px;color:rgba(244,237,224,.45);text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .3s}
+.nav-home:hover{color:var(--gold)}
+.nav-home::before{content:'←';font-size:.9rem}
+.nav-title{font-family:'Playfair Display',serif;font-size:.9rem;letter-spacing:6px;color:rgba(244,237,224,.35);font-weight:400}
+.nav-res{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:3px;color:var(--gold);border:1px solid var(--border2);padding:9px 22px;text-decoration:none;text-transform:uppercase;font-weight:300;transition:all .35s}
+.nav-res:hover{background:var(--gold);color:var(--ink)}
+
+/* ═══════ HERO ═══════ */
+#hero{height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg-grad{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(105deg,#1c0f07 0%,#0f0806 35%,#130b06 60%,#0a0604 100%),
+    radial-gradient(ellipse at 65% 40%,rgba(107,26,42,.2) 0%,transparent 55%),
+    radial-gradient(ellipse at 20% 70%,rgba(201,169,110,.05) 0%,transparent 45%);
+}
+/* Portrait area */
+.hero-portrait-zone{
+  position:absolute;right:0;top:0;bottom:0;width:50%;z-index:2;
+  background:linear-gradient(135deg,#1a0e08 0%,#251508 40%,#1a0d06 70%,#120a05 100%);
+  clip-path:polygon(8% 0%,100% 0%,100% 100%,0% 100%);
+}
+.hero-portrait-zone::after{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 45% 35%,rgba(255,200,150,.07) 0%,transparent 50%),
+    linear-gradient(180deg,rgba(12,9,6,.2) 0%,transparent 30%,rgba(12,9,6,.7) 100%);
+}
+/* Chef silhouette art */
+.chef-silhouette{
+  position:absolute;bottom:0;right:8%;width:75%;height:90%;z-index:3;
+  background:
+    radial-gradient(ellipse at 50% 25%,rgba(200,160,110,.08) 0%,transparent 40%),
+    radial-gradient(ellipse at 50% 60%,rgba(180,130,80,.05) 0%,transparent 50%);
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.chef-figure{
+  width:100%;height:100%;
+  background:linear-gradient(180deg,
+    rgba(180,130,80,.0) 0%,
+    rgba(160,110,60,.04) 20%,
+    rgba(140,90,40,.06) 50%,
+    rgba(120,70,20,.08) 75%,
+    rgba(80,40,10,.12) 100%
+  );
+  position:relative;
+}
+/* Decorative circles for portrait */
+.portrait-ring{position:absolute;border-radius:50%;border:1px solid rgba(201,169,110,.08)}
+.pr1{width:420px;height:420px;top:8%;left:50%;transform:translateX(-50%);animation:slowSpin 40s linear infinite}
+.pr2{width:320px;height:320px;top:14%;left:50%;transform:translateX(-50%);border-color:rgba(201,169,110,.05);animation:slowSpin 30s linear infinite reverse}
+.pr3{width:220px;height:220px;top:21%;left:50%;transform:translateX(-50%);border-color:rgba(201,169,110,.1);animation:slowSpin 20s linear infinite}
+@keyframes slowSpin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+
+/* Overlay left fade */
+.hero-bg-grad::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,6,1) 0%,rgba(12,9,6,.8) 40%,transparent 70%);z-index:1}
+
+.hero-content{position:relative;z-index:10;padding:0 64px 100px;max-width:55%}
+.hero-tag{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:8px;color:var(--gold);font-weight:300;text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp 1s ease .4s forwards;display:flex;align-items:center;gap:14px}
+.hero-tag::before{content:'';display:inline-block;width:40px;height:1px;background:var(--gold)}
+.hero-name-wrap{opacity:0;animation:fadeUp 1.2s ease .6s forwards}
+.chef-label{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2vw,1.4rem);color:rgba(244,237,224,.45);display:block;margin-bottom:6px;font-weight:400}
+.chef-name{font-family:'Playfair Display',serif;font-size:clamp(4rem,8vw,7.5rem);font-weight:900;line-height:.88;letter-spacing:-2px;color:var(--cream);display:block}
+.chef-name .gold{color:var(--gold)}
+.hero-desc{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.8;color:rgba(244,237,224,.55);margin:28px 0 40px;max-width:520px;opacity:0;animation:fadeUp 1s ease 1s forwards}
+.hero-cta{opacity:0;animation:fadeUp 1s ease 1.2s forwards;display:flex;gap:16px;align-items:center}
+.cta-p{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:4px;padding:15px 40px;background:var(--gold);color:var(--ink);text-decoration:none;text-transform:uppercase;font-weight:400;transition:all .35s}
+.cta-p:hover{background:var(--gold2);box-shadow:0 0 40px rgba(201,169,110,.25)}
+.cta-g{font-family:'Montserrat',sans-serif;font-size:.6rem;letter-spacing:4px;padding:15px 36px;border:1px solid rgba(244,237,224,.2);color:rgba(244,237,224,.6);text-decoration:none;text-transform:uppercase;font-weight:300;transition:all .35s}
+.cta-g:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Hero stats strip */
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:10;background:rgba(12,9,6,.85);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;opacity:0;animation:fadeUp 1s ease 1.5s forwards}
+.hstat{flex:1;padding:20px 40px;border-right:1px solid var(--border);text-align:center}
+.hstat-num{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);display:block;line-height:1}
+.hstat-label{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:3px;color:rgba(244,237,224,.3);display:block;margin-top:5px;text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s ease}
+.reveal.vis{opacity:1;transform:none}
+.reveal-l{opacity:0;transform:translateX(-35px);transition:opacity .9s ease,transform .9s ease}
+.reveal-l.vis{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(35px);transition:opacity .9s ease,transform .9s ease}
+.reveal-r.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* COMMON */
+.eyebrow{font-family:'Montserrat',sans-serif;font-size:.55rem;letter-spacing:7px;color:var(--gold);text-transform:uppercase;font-weight:300;margin-bottom:18px;display:block}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.05;color:var(--cream)}
+.s-title em{font-style:italic;color:var(--gold)}
+.gold-sep{display:flex;align-items:center;justify-content:center;gap:20px;padding:40px 0;max-width:600px;margin:0 auto}
+.gs-l{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+.gs-o{color:var(--gold);font-size:1rem;opacity:.5}
+
+/* ═══════ STORY ═══════ */
+#story{background:var(--ink)}
+.story-inner{max-width:1400px;margin:0 auto;padding:130px 64px;display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:start}
+.story-left{}
+.story-opening{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.6;color:rgba(244,237,224,.75);margin-top:28px;margin-bottom:40px;position:relative;padding-left:28px}
+.story-opening::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:2px;background:linear-gradient(180deg,var(--gold),var(--wine2))}
+.story-body{font-size:1.1rem;line-height:2;color:rgba(244,237,224,.5);margin-bottom:22px}
+.story-body strong{color:rgba(244,237,224,.8);font-weight:600}
+.story-pull{font-family:'EB Garamond',serif;font-style:italic;font-size:1.4rem;line-height:1.7;color:var(--gold);margin:44px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:30px 0}
+.story-right{}
+/* Timeline */
+.timeline{padding-left:28px;border-left:1px solid var(--border)}
+.tl-item{padding-bottom:40px;position:relative}
+.tl-dot{position:absolute;left:-34px;top:6px;width:12px;height:12px;border:1px solid var(--gold);background:rgba(201,169,110,.15);transform:rotate(45deg)}
+.tl-year{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:4px;color:var(--gold);font-weight:300;display:block;margin-bottom:6px}
+.tl-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--cream);margin-bottom:8px}
+.tl-desc{font-size:.95rem;line-height:1.75;color:rgba(244,237,224,.42)}
+
+/* ═══════ PHILOSOPHY ═══════ */
+#philosophy{background:var(--ink2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.phil-inner{max-width:1400px;margin:0 auto;padding:130px 64px}
+.phil-header{text-align:center;margin-bottom:80px}
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.phil-item{background:var(--ink2);padding:48px 36px;position:relative;overflow:hidden;transition:background .4s}
+.phil-item::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.phil-item:hover{background:rgba(201,169,110,.03)}
+.phil-item:hover::before{opacity:1}
+.pi-num{font-family:'Playfair Display',serif;font-size:4rem;color:rgba(201,169,110,.06);position:absolute;top:16px;right:24px;line-height:1;font-weight:900}
+.pi-icon{font-size:1.6rem;margin-bottom:20px;display:block;filter:sepia(1) brightness(.8)}
+.pi-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);margin-bottom:14px}
+.pi-text{font-size:.95rem;line-height:1.85;color:rgba(244,237,224,.42)}
+.pi-quote{margin-top:20px;font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:rgba(201,169,110,.65);border-top:1px solid var(--border);padding-top:16px}
+
+/* ═══════ TECHNIQUES ═══════ */
+#techniques{background:var(--ink)}
+.tech-inner{max-width:1400px;margin:0 auto;padding:130px 64px}
+.tech-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.tech-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.tech-item{padding:40px 36px;background:rgba(17,13,8,.8);border:1px solid var(--border);position:relative;overflow:hidden;transition:all .4s}
+.tech-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(180deg,rgba(201,169,110,.04),transparent);transition:height .5s}
+.tech-item:hover{border-color:var(--border2);transform:translateY(-2px)}
+.tech-item:hover::after{height:100%}
+.tech-cat{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:4px;color:rgba(201,169,110,.5);text-transform:uppercase;font-weight:300;margin-bottom:8px}
+.tech-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--cream);margin-bottom:12px}
+.tech-desc{font-size:.95rem;line-height:1.85;color:rgba(244,237,224,.42)}
+.tech-origin{margin-top:16px;font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:3px;color:rgba(201,169,110,.45);display:flex;align-items:center;gap:8px}
+.tech-origin::before{content:'';display:inline-block;width:16px;height:1px;background:rgba(201,169,110,.3)}
+
+/* ═══════ AWARDS ═══════ */
+#awards{background:linear-gradient(180deg,var(--ink2),var(--ink3));border-top:1px solid var(--border)}
+.awards-inner{max-width:1400px;margin:0 auto;padding:130px 64px}
+.awards-header{text-align:center;margin-bottom:80px}
+.awards-big{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2px}
+.awards-small{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.award-item{background:var(--ink3);padding:44px 32px;text-align:center;transition:background .4s;position:relative;overflow:hidden}
+.award-item::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(201,169,110,.05),transparent 70%);opacity:0;transition:opacity .4s}
+.award-item:hover{background:rgba(201,169,110,.03)}
+.award-item:hover::before{opacity:1}
+.award-icon{font-size:2rem;display:block;margin-bottom:14px;filter:sepia(1) brightness(.75)}
+.award-title{font-family:'Playfair Display',serif;font-size:1rem;color:var(--cream);margin-bottom:8px;line-height:1.3}
+.award-org{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:3px;color:var(--gold);font-weight:300;display:block;margin-bottom:6px}
+.award-year{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:2px;color:rgba(244,237,224,.25);font-weight:300}
+.award-item.featured .award-icon{font-size:2.8rem}
+.award-item.featured .award-title{font-size:1.3rem}
+
+/* ═══════ PRESS ═══════ */
+#press{background:var(--ink);border-top:1px solid var(--border)}
+.press-inner{max-width:1400px;margin:0 auto;padding:130px 64px}
+.press-header{text-align:center;margin-bottom:70px}
+.quotes-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.quote-item{background:rgba(17,13,8,.7);border:1px solid var(--border);padding:48px 40px;position:relative;overflow:hidden}
+.quote-item.large{grid-column:span 2;background:rgba(107,26,42,.08);border-color:rgba(107,26,42,.25)}
+.quote-item::before{content:'"';position:absolute;top:16px;right:30px;font-family:'Playfair Display',serif;font-size:8rem;color:rgba(201,169,110,.05);line-height:1;font-weight:900}
+.q-stars{color:var(--gold);letter-spacing:4px;font-size:.8rem;margin-bottom:20px;display:block}
+.q-text{font-family:'EB Garamond',serif;font-style:italic;font-size:1.15rem;line-height:1.85;color:rgba(244,237,224,.7);margin-bottom:24px}
+.quote-item.large .q-text{font-size:1.35rem}
+.q-author{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:4px;color:var(--gold);font-weight:300;text-transform:uppercase}
+.q-pub{font-family:'Montserrat',sans-serif;font-size:.45rem;letter-spacing:2px;color:rgba(244,237,224,.25);margin-top:4px}
+
+/* ═══════ SIGNATURE DISH ═══════ */
+#signature{background:linear-gradient(135deg,#180c06 0%,#200f08 50%,#160b05 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sig-inner{max-width:1400px;margin:0 auto;padding:130px 64px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.sig-visual{position:relative;aspect-ratio:1;max-width:480px}
+/* Dramatic plate composition */
+.sig-plate{width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#1e1208,#2a1a0c,#1e1208);border:1px solid rgba(201,169,110,.12);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sig-plate::before{content:'';position:absolute;width:70%;height:70%;border-radius:50%;border:1px solid rgba(255,255,255,.03);background:radial-gradient(circle at 40% 40%,rgba(200,150,80,.07),transparent 55%)}
+.sig-plate::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 45% 38%,rgba(220,180,100,.06) 0%,transparent 50%)}
+.sig-ring-1{position:absolute;width:85%;height:85%;border-radius:50%;border:1px solid rgba(201,169,110,.06);animation:slowSpin 25s linear infinite}
+.sig-ring-2{position:absolute;width:92%;height:92%;border-radius:50%;border:1px solid rgba(201,169,110,.04);animation:slowSpin 35s linear infinite reverse}
+.sig-center-text{position:relative;z-index:2;text-align:center}
+.sig-emoji{font-size:4rem;display:block;filter:drop-shadow(0 0 20px rgba(200,150,80,.3));margin-bottom:8px}
+.sig-plate-name{font-family:'Playfair Display',serif;font-style:italic;font-size:.85rem;color:rgba(201,169,110,.5);letter-spacing:2px}
+/* Decorative swirls */
+.sig-swirl{position:absolute;border-radius:50%;border:1px solid rgba(201,169,110,.08)}
+.ss1{width:110%;height:110%;top:-5%;left:-5%;animation:slowSpin 30s linear infinite}
+.ss2{width:120%;height:120%;top:-10%;left:-10%;border-color:rgba(107,26,42,.1);animation:slowSpin 45s linear infinite reverse}
+
+.sig-content{}
+.sig-name{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--cream);line-height:1.15;margin:16px 0}
+.sig-name em{font-style:italic;color:var(--gold)}
+.sig-story{font-size:1.05rem;line-height:2;color:rgba(244,237,224,.5);margin-bottom:28px}
+.sig-ingredients{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.ing{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:2px;color:rgba(201,169,110,.6);border:1px solid rgba(201,169,110,.15);padding:5px 12px;text-transform:uppercase}
+.sig-note{font-family:'EB Garamond',serif;font-style:italic;font-size:1rem;color:rgba(244,237,224,.3);border-top:1px solid var(--border);padding-top:24px;line-height:1.7}
+
+/* ═══════ CTA ═══════ */
+#cta-section{background:var(--ink);text-align:center;padding:130px 64px;position:relative;overflow:hidden}
+#cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.04),transparent 70%)}
+.cta-ornament{font-size:1.5rem;color:rgba(201,169,110,.2);letter-spacing:20px;margin-bottom:44px;display:block}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--cream);line-height:1.05;margin-bottom:20px}
+.cta-title em{font-style:italic;color:var(--gold)}
+.cta-text{font-family:'EB Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(244,237,224,.4);max-width:500px;margin:0 auto 50px;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2}
+
+/* FOOTER */
+footer{background:#080604;border-top:1px solid var(--border);padding:50px 64px}
+.foot-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:rgba(244,237,224,.5);letter-spacing:6px;text-decoration:none}
+.foot-copy{font-family:'Montserrat',sans-serif;font-size:.48rem;letter-spacing:2px;color:rgba(244,237,224,.18)}
+.foot-link{font-family:'Montserrat',sans-serif;font-size:.5rem;letter-spacing:2px;color:rgba(201,169,110,.4);text-decoration:none;transition:color .3s}
+.foot-link:hover{color:var(--gold)}
+
+@media(max-width:1024px){
+  nav{padding:18px 24px}
+  .nav-title{display:none}
+  #hero{height:auto;padding-top:100px}
+  .hero-content{max-width:100%;padding:40px 28px 0}
+  .hero-portrait-zone{display:none}
+  .hero-stats{position:relative;flex-wrap:wrap}
+  .hstat{padding:16px 20px}
+  .story-inner,.tech-inner,.awards-inner,.press-inner,.sig-inner,.phil-inner{padding:70px 28px}
+  .story-inner{grid-template-columns:1fr;gap:50px}
+  .tech-header{grid-template-columns:1fr;gap:30px}
+  .awards-big,.awards-small{grid-template-columns:1fr 1fr}
+  .quotes-grid{grid-template-columns:1fr}
+  .quote-item.large{grid-column:span 1}
+  .phil-grid{grid-template-columns:1fr}
+  .sig-inner{grid-template-columns:1fr;gap:50px}
+  .sig-visual{max-width:300px;margin:0 auto}
+  .foot-inner{flex-direction:column;gap:20px;text-align:center}
+  #cta-section{padding:80px 28px}
+  .tech-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<nav id="nav">
+  <a class="nav-home" href="restaurant.html">HAIWAVE Ristorante</a>
+  <div class="nav-title">Nguyễn Văn Hải — Bếp Trưởng Điều Hành</div>
+  <a class="nav-res" href="restaurant.html#reservation">Đặt Bàn</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grad"></div>
+  <div class="hero-portrait-zone">
+    <div class="portrait-ring pr1"></div>
+    <div class="portrait-ring pr2"></div>
+    <div class="portrait-ring pr3"></div>
+    <div class="chef-silhouette">
+      <div class="chef-figure"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Executive Chef · HAIWAVE Ristorante Italiano</div>
+    <div class="hero-name-wrap">
+      <span class="chef-label">Bậc Thầy Ẩm Thực</span>
+      <span class="chef-name">Nguyễn<br><span class="gold">Văn Hải</span></span>
+    </div>
+    <p class="hero-desc">"Ẩm thực không phải là thứ bạn ăn. Đó là thứ bạn cảm nhận — bằng tất cả những gì bạn đã trải qua, đã yêu, và đã mất."</p>
+    <div class="hero-cta">
+      <a href="#story" class="cta-p">Khám Phá Hành Trình</a>
+      <a href="restaurant.html" class="cta-g">Xem Nhà Hàng</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-num">3</span><span class="hstat-label">Sao Michelin</span></div>
+    <div class="hstat"><span class="hstat-num">18</span><span class="hstat-label">Năm Kinh Nghiệm</span></div>
+    <div class="hstat"><span class="hstat-num">#1</span><span class="hstat-label">Asia's Best 50</span></div>
+    <div class="hstat"><span class="hstat-num">47</span><span class="hstat-label">Giải Thưởng Quốc Tế</span></div>
+    <div class="hstat"><span class="hstat-num">12</span><span class="hstat-label">Quốc Gia Đào Tạo</span></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-inner">
+    <div class="story-left">
+      <span class="eyebrow reveal">La Storia</span>
+      <h2 class="s-title reveal d1">Từ Gian Bếp<br>Hà Nội Đến<br><em>Đỉnh Cao Thế Giới</em></h2>
+      <p class="story-opening reveal d2">Có những người sinh ra để làm bếp trưởng. Nguyễn Văn Hải sinh ra để tái định nghĩa bếp trưởng là gì.</p>
+      <p class="story-body reveal d3">Lớn lên trong một gia đình có truyền thống nấu ăn nhiều đời ở phố cổ Hà Nội, <strong>Nguyễn Văn Hải</strong> đã biết thế nào là mùi nước dùng phở sôi từ 4 giờ sáng, thế nào là sự kiên nhẫn của người ninh xương qua đêm, thế nào là tình yêu được rót vào từng bát ăn.</p>
+      <p class="story-body reveal">Nhưng ông không dừng lại ở đó. Ở tuổi 23, với một chiếc vali và sự táo bạo đến liều lĩnh, ông đặt chân đến <strong>Firenze, Italy</strong> — và bắt đầu cuộc hành trình 18 năm đưa ông qua những căn bếp danh tiếng nhất hành tinh, từ Rome đến Paris, từ Tokyo đến New York.</p>
+      <div class="story-pull reveal d1">"Tôi không học nấu ăn Ý. Tôi học để hiểu tại sao người Italy nấu ăn — và khi hiểu được điều đó, tôi hiểu thêm về chính mình."</div>
+      <p class="story-body reveal d2">Trở về Hà Nội năm 2006 với hành trang là <strong>kỹ thuật Ý, linh hồn Việt, và một tầm nhìn hoàn toàn mới</strong> về ẩm thực châu Á — ông sáng lập HAIWAVE và trong vòng 3 năm, biến nó thành nhà hàng được săn đón nhất Đông Nam Á.</p>
+    </div>
+    <div class="story-right">
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <span class="tl-year">1978 · Hà Nội</span>
+          <div class="tl-title">Sinh Ra Trong Hương Thơm</div>
+          <p class="tl-desc">Lớn lên tại phố Hàng Bông trong một gia đình nấu ăn 4 đời. Người bà dạy ông rằng: "Nấu ăn không có công thức — chỉ có tình yêu và sự lắng nghe."</p>
+        </div>
+        <div class="tl-item reveal d1">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2001 · Firenze, Italy</span>
+          <div class="tl-title">Học Nghề Tại Enoteca Pinchiorri</div>
+          <p class="tl-desc">Thực tập tại nhà hàng 3 sao Michelin lâu đời nhất Italy. Học dưới sự chỉ dạy của bậc thầy Annie Féolde — người thay đổi cách ông nhìn về sự tinh tế.</p>
+        </div>
+        <div class="tl-item reveal d2">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2003 · Paris, Pháp</span>
+          <div class="tl-title">Alain Ducasse au Plaza Athénée</div>
+          <p class="tl-desc">Sous-chef tại nhà hàng legendary của Alain Ducasse. Nơi ông học được triết lý: "Nguyên liệu tốt nhất không cần sự can thiệp — chỉ cần sự tôn trọng."</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2005 · Tokyo, Nhật Bản</span>
+          <div class="tl-title">Khám Phá Tinh Thần Umami</div>
+          <p class="tl-desc">6 tháng nghiên cứu ẩm thực Kaiseki tại Kyoto — học sự im lặng trong ẩm thực Nhật Bản, sự tôn trọng mùa vụ, và tính thẩm mỹ tối giản.</p>
+        </div>
+        <div class="tl-item reveal d1">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2006 · Hà Nội</span>
+          <div class="tl-title">Trở Về & Sáng Lập HAIWAVE</div>
+          <p class="tl-desc">Mang theo 18 năm tri thức và tình yêu Hà Nội không bao giờ phai, ông mở HAIWAVE với tuyên ngôn: "Đây là nhà bếp của tôi — và mọi món ăn đều là câu chuyện của tôi."</p>
+        </div>
+        <div class="tl-item reveal d2">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2009 · Michelin</span>
+          <div class="tl-title">Ngôi Sao Michelin Đầu Tiên</div>
+          <p class="tl-desc">3 năm sau khi mở cửa, HAIWAVE nhận ngôi sao Michelin đầu tiên — bước ngoặt khẳng định ông là bếp trưởng Việt đầu tiên được Michelin vinh danh tại Việt Nam.</p>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <span class="tl-year">2024 · Hiện Tại</span>
+          <div class="tl-title">3 Sao Michelin & Asia's Best #1</div>
+          <p class="tl-desc">Đỉnh cao của hành trình 18 năm. 47 giải thưởng quốc tế. Nhưng với ông, mỗi bữa tối vẫn là một trang giấy trắng cần được viết đầy bằng tình yêu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div class="phil-header reveal">
+      <span class="eyebrow">La Filosofia</span>
+      <h2 class="s-title">Ba Trụ Cột<br><em>Của Nghệ Thuật</em></h2>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-item reveal">
+        <span class="pi-num">I</span>
+        <span class="pi-icon">🌿</span>
+        <div class="pi-title">Tôn Trọng Nguyên Liệu</div>
+        <p class="pi-text">Không có kỹ thuật nào vĩ đại hơn sự hiểu biết về nguyên liệu. Ông đích thân đến từng vùng đất, từng nông trại, từng ngư trường để chọn lựa — không phải vì cần thiết, mà vì đó là sự tôn trọng xứng đáng.</p>
+        <div class="pi-quote">"Nguyên liệu tốt nhất sẽ nói chuyện với bạn. Nhiệm vụ của bếp trưởng là lắng nghe."</div>
+      </div>
+      <div class="phil-item reveal d1">
+        <span class="pi-num">II</span>
+        <span class="pi-icon">🔥</span>
+        <div class="pi-title">Kỹ Thuật Là Ngôn Ngữ</div>
+        <p class="pi-text">18 năm học hỏi từ những bậc thầy vĩ đại nhất thế giới đã dạy ông rằng: kỹ thuật không phải để phô trương — mà là để phục vụ. Kỹ thuật tốt nhất là kỹ thuật không ai nhận ra nhưng ai cũng cảm nhận.</p>
+        <div class="pi-quote">"Khi kỹ thuật trở nên vô hình, nghệ thuật mới thực sự bắt đầu."</div>
+      </div>
+      <div class="phil-item reveal d2">
+        <span class="pi-num">III</span>
+        <span class="pi-icon">❤️</span>
+        <div class="pi-title">Tình Yêu Là Gia Vị Cuối</div>
+        <p class="pi-text">Ông tin rằng thực khách có thể nếm được tình yêu trong món ăn — theo đúng nghĩa đen. Đó là lý do mỗi buổi sáng ông đến bếp sớm hơn mọi người, và mỗi đêm ông ra về muộn hơn tất cả.</p>
+        <div class="pi-quote">"Tôi không nấu ăn để kiếm tiền hay danh tiếng. Tôi nấu ăn vì không thể không nấu."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISH -->
+<section id="signature">
+  <div class="sig-inner">
+    <div class="sig-visual reveal-l">
+      <div class="sig-swirl ss1"></div>
+      <div class="sig-swirl ss2"></div>
+      <div class="sig-plate">
+        <div class="sig-ring-1"></div>
+        <div class="sig-ring-2"></div>
+        <div class="sig-center-text">
+          <span class="sig-emoji">🍝</span>
+          <span class="sig-plate-name">Signature Dish</span>
+        </div>
+      </div>
+    </div>
+    <div class="sig-content reveal-r">
+      <span class="eyebrow">Il Piatto della Vita</span>
+      <h2 class="s-title">"Hà Nội<br>Gặp <em>Firenze</em>"</h2>
+      <p class="sig-story" style="margin-top:20px">Đây là món ăn định nghĩa ông — tagliatelle tươi tự làm, nước dùng phở xương bò 18 tiếng, thịt bò Wagyu thái lát, truffle đen Périgord, và một giọt dầu mà ông đã mất 3 năm để hoàn thiện công thức. Không phải fusion — mà là sự giao thoa của hai linh hồn.</p>
+      <p class="sig-story">Ra đời trong một đêm mất ngủ năm 2007, khi ông đang nhớ nhà giữa Firenze và cùng lúc nhớ Italy khi đã về Hà Nội — món ăn này là câu trả lời cho câu hỏi ông tự hỏi mình suốt nhiều năm: <em>"Ta là ai?"</em></p>
+      <div class="sig-ingredients">
+        <span class="ing">Wagyu A5</span><span class="ing">Xương Phở 18H</span><span class="ing">Truffle Noir</span>
+        <span class="ing">Tagliatelle Tươi</span><span class="ing">Parmesan 36M</span><span class="ing">Dầu Olive Monini</span>
+        <span class="ing">Hoa Hồi Lạng Sơn</span><span class="ing">Bơ Normandy</span>
+      </div>
+      <p class="sig-note">"Tôi đã nấu món này hàng nghìn lần. Mỗi lần nấu, tôi lại học được một điều mới về chính mình — và mỗi lần thực khách ăn, tôi thấy họ hiểu điều tôi muốn nói mà không cần một chữ nào."</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNIQUES -->
+<section id="techniques">
+  <div class="tech-inner">
+    <div class="tech-header">
+      <div class="reveal-l">
+        <span class="eyebrow">Le Tecniche</span>
+        <h2 class="s-title">Kỹ Thuật<br><em>Đặc Trưng</em></h2>
+      </div>
+      <p class="reveal-r" style="font-family:'EB Garamond',serif;font-style:italic;font-size:1.1rem;line-height:2;color:rgba(244,237,224,.45)">Mỗi kỹ thuật là một ngôn ngữ riêng — được học từ những bậc thầy trên khắp thế giới, được hoàn thiện qua nhiều năm, và được tái sáng tạo bởi bàn tay người Hà Nội.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item reveal">
+        <div class="tech-cat">Pháp · Học Từ Ducasse</div>
+        <div class="tech-name">Sous-vide Nhiệt Độ Thấp</div>
+        <p class="tech-desc">Kỹ thuật nấu chân không ở nhiệt độ chính xác đến 0.1°C — giữ lại toàn bộ hương vị, độ mọng nước và cấu trúc tế bào của nguyên liệu. Ông áp dụng kỹ thuật này với các nguyên liệu Việt Nam để tạo ra kết cấu hoàn toàn mới.</p>
+        <div class="tech-origin">Học từ: Alain Ducasse, Paris 2003</div>
+      </div>
+      <div class="tech-item reveal d1">
+        <div class="tech-cat">Nhật Bản · Học Từ Kyoto</div>
+        <div class="tech-name">Dashi & Umami Extraction</div>
+        <p class="tech-desc">Kỹ thuật chiết xuất umami từ nhiều nguồn — kombu, katsuobushi, nấm khô, xương — và kết hợp với nước dùng phở truyền thống tạo ra chiều sâu hương vị chưa từng có trong ẩm thực Ý-Việt.</p>
+        <div class="tech-origin">Học từ: Truyền thống Kaiseki, Kyoto 2005</div>
+      </div>
+      <div class="tech-item reveal d2">
+        <div class="tech-cat">Italy · Học Từ Firenze</div>
+        <div class="tech-name">Pasta Fresca & Sfoglia</div>
+        <p class="tech-desc">Nghệ thuật làm pasta tươi bằng tay — từ việc chọn lúa mì semolina đến cách cán bột đúng độ, đúng tốc độ. Ông kết hợp kỹ thuật sfoglia Bologna với bột gạo lứt Việt Nam để tạo ra pasta độc đáo.</p>
+        <div class="tech-origin">Học từ: Annie Féolde, Enoteca Pinchiorri 2001</div>
+      </div>
+      <div class="tech-item reveal d3">
+        <div class="tech-cat">Sáng Tạo Riêng · HAIWAVE</div>
+        <div class="tech-name">Phở-Reduction Glazing</div>
+        <p class="tech-desc">Kỹ thuật độc quyền của HAIWAVE — cô đặc nước dùng phở 18 tiếng thành glaze sền sệt, sử dụng như một finishing sauce tinh tế trên các món thịt nướng và cá. Không thể tìm thấy kỹ thuật này ở bất kỳ nơi nào khác trên thế giới.</p>
+        <div class="tech-origin">Phát triển: Nguyễn Văn Hải, Hà Nội 2008 · Độc quyền</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="awards-inner">
+    <div class="awards-header reveal">
+      <span class="eyebrow">Riconoscimenti & Premi</span>
+      <h2 class="s-title">Những Ghi Nhận<br>Từ <em>Thế Giới</em></h2>
+    </div>
+    <div class="awards-big">
+      <div class="award-item featured reveal">
+        <span class="award-icon">⭐</span>
+        <div class="award-title">3 Sao Michelin — Nhà Hàng HAIWAVE</div>
+        <span class="award-org">Guide Michelin Asia</span>
+        <span class="award-year">2016 · 2018 · 2022 · 2024 (Liên Tiếp)</span>
+      </div>
+      <div class="award-item featured reveal d1">
+        <span class="award-icon">🏆</span>
+        <div class="award-title">#1 Asia's 50 Best Restaurants</div>
+        <span class="award-org">William Reed Business Media</span>
+        <span class="award-year">2023 & 2024</span>
+      </div>
+      <div class="award-item featured reveal d2">
+        <span class="award-icon">👨‍🍳</span>
+        <div class="award-title">Best Chef of the Year — Asia</div>
+        <span class="award-org">Food & Wine Asia Awards</span>
+        <span class="award-year">2019, 2021, 2023</span>
+      </div>
+    </div>
+    <div class="awards-small">
+      <div class="award-item reveal">
+        <span class="award-icon">🌿</span>
+        <div class="award-title">Green Star Michelin</div>
+        <span class="award-org">Sustainability Excellence</span>
+        <span class="award-year">2022</span>
+      </div>
+      <div class="award-item reveal d1">
+        <span class="award-icon">📖</span>
+        <div class="award-title">Best Cookbook Asia</div>
+        <span class="award-org">Gourmand World Cookbook Awards</span>
+        <span class="award-year">2020</span>
+      </div>
+      <div class="award-item reveal d2">
+        <span class="award-icon">🍷</span>
+        <div class="award-title">Best Wine Program</div>
+        <span class="award-org">Wine Spectator Award</span>
+        <span class="award-year">2021 & 2023</span>
+      </div>
+      <div class="award-item reveal d3">
+        <span class="award-icon">🌍</span>
+        <div class="award-title">UNESCO Cultural Cuisine Award</div>
+        <span class="award-org">UNESCO Heritage Program</span>
+        <span class="award-year">2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section id="press">
+  <div class="press-inner">
+    <div class="press-header reveal">
+      <span class="eyebrow">La Stampa</span>
+      <h2 class="s-title">Thế Giới <em>Lắng Nghe</em></h2>
+    </div>
+    <div class="quotes-grid">
+      <div class="quote-item large reveal">
+        <span class="q-stars">★★★★★</span>
+        <p class="q-text">"Trong 25 năm viết về ẩm thực, tôi đã ăn ở hơn 400 nhà hàng có sao Michelin trên khắp thế giới. Nguyễn Văn Hải là người đầu tiên làm tôi hiểu rằng ẩm thực không phải là về thức ăn — mà là về sự giao thoa của những nền văn hóa, những ký ức, và những tình yêu. Bữa tối tại HAIWAVE không phải là bữa ăn. Đó là một hành trình."</p>
+        <div class="q-author">Jonathan Gold — Los Angeles Times</div>
+        <div class="q-pub">James Beard Award for Restaurant Criticism · 2023</div>
+      </div>
+      <div class="quote-item reveal">
+        <span class="q-stars">★★★★★</span>
+        <p class="q-text">"Người Ý đã tạo ra pizza và pasta. Người Việt Nam đã tạo ra phở. Nguyễn Văn Hải đã tạo ra cái gì đó vĩ đại hơn cả hai — ông tạo ra một ngôn ngữ ẩm thực mới."</p>
+        <div class="q-author">Massimo Bottura</div>
+        <div class="q-pub">Bếp Trưởng Đứng Đầu Thế Giới · Osteria Francescana</div>
+      </div>
+      <div class="quote-item reveal d1">
+        <span class="q-stars">★★★★★</span>
+        <p class="q-text">"Cơm cuộn sushi của Nhật, phô mai của Pháp, pasta của Ý — những thứ tốt nhất của mỗi nền văn hóa được bảo tồn qua nhiều thế kỷ. HAIWAVE đang làm điều tương tự cho ẩm thực Việt Nam với tầm nhìn 100 năm."</p>
+        <div class="q-author">René Redzepi</div>
+        <div class="q-pub">Bếp Trưởng Noma · Copenhagen</div>
+      </div>
+      <div class="quote-item reveal d2">
+        <span class="q-stars">★★★</span>
+        <p class="q-text">"Một trong những nhà hàng đặc biệt nhất tôi từng thăm — nơi mọi chi tiết, từ âm nhạc đến ánh sáng đến từng thìa nước dùng, đều phản chiếu tâm hồn của một người nghệ sĩ vĩ đại."</p>
+        <div class="q-author">Guide Michelin Asia 2024</div>
+        <div class="q-pub">Lần Thứ 4 Nhận 3 Sao — Kỷ Lục Việt Nam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-section">
+  <span class="cta-ornament reveal">✦ ✦ ✦</span>
+  <h2 class="cta-title reveal d1">Gặp Gỡ Ông Tại<br><em>Bàn Ăn</em></h2>
+  <p class="cta-text reveal d2">Chef's Table — 8 chỗ ngồi đặc biệt trực tiếp trước bếp, nơi bạn được chứng kiến nghệ thuật từ đôi bàn tay của bậc thầy. Đặt trước 3 tháng.</p>
+  <div class="cta-btns reveal d3">
+    <a href="restaurant.html#reservation" class="cta-p">Đặt Chef's Table</a>
+    <a href="restaurant.html" class="cta-g">Xem Nhà Hàng</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <a href="restaurant.html" class="foot-logo">HAIWAVE</a>
+    <span class="foot-copy">© 2024 HAIWAVE RISTORANTE ITALIANO · NGUYỄN VĂN HẢI · ALL RIGHTS RESERVED</span>
+    <a href="restaurant.html" class="foot-link">← Trang Nhà Hàng</a>
+  </div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.tl-item,.phil-item,.tech-item,.award-item,.quote-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(3)';cur.style.opacity='.4';curR.style.width='50px';curR.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.opacity='1';curR.style.width='32px';curR.style.height='32px'});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60));
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');ro.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>ro.observe(el));
+window.addEventListener('scroll',()=>{
+  const hz=document.querySelector('.hero-portrait-zone');
+  if(hz)hz.style.transform=`translateY(${window.scrollY*.12}px)`;
+});
+</script>
+</body>
+</html>

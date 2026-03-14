@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAIWAVE — Ristorante Italiano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0c0906;
+  --ink2: #151008;
+  --cream: #f4ede0;
+  --cream2: #ede3d0;
+  --gold: #c9a96e;
+  --gold2: #e8c98a;
+  --gold3: #a07840;
+  --wine: #6b1a2a;
+  --wine2: #8b2235;
+  --muted: rgba(244,237,224,.5);
+  --muted2: rgba(244,237,224,.25);
+  --border: rgba(201,169,110,.18);
+  --border2: rgba(201,169,110,.35);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cur { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .1s; }
+#cur-r { position:fixed; width:32px; height:32px; border:1px solid rgba(201,169,110,.5); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:all .25s ease; }
+
+/* GRAIN */
+.grain { position:fixed; inset:-200%; width:400%; height:400%; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"); pointer-events:none; z-index:1; animation:grain .5s steps(2) infinite; opacity:.6; }
+@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-1%,2%)} 50%{transform:translate(2%,-1%)} 75%{transform:translate(-1%,1%)} 100%{transform:translate(1%,-2%)} }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:28px 64px; display:flex; align-items:center; justify-content:space-between; transition:background .5s, padding .4s; }
+nav.scrolled { background:rgba(12,9,6,.95); backdrop-filter:blur(12px); padding:18px 64px; border-bottom:1px solid var(--border); }
+.nav-logo { display:flex; flex-direction:column; align-items:center; text-decoration:none; }
+.nav-logo-main { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:900; letter-spacing:10px; color:var(--cream); }
+.nav-logo-sub { font-size:.55rem; letter-spacing:8px; color:var(--gold); font-family:'Montserrat',sans-serif; font-weight:200; text-transform:uppercase; margin-top:2px; }
+.nav-links { display:flex; gap:44px; list-style:none; }
+.nav-links a { font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:4px; color:var(--muted); text-decoration:none; text-transform:uppercase; font-weight:300; transition:color .3s; position:relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .35s; transform-origin:left; }
+.nav-links a:hover { color:var(--gold); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.nav-reserve { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:3px; color:var(--gold); border:1px solid var(--border2); padding:10px 26px; text-decoration:none; text-transform:uppercase; font-weight:300; transition:all .35s; }
+.nav-reserve:hover { background:var(--gold); color:var(--ink); }
+
+/* ═══════ HERO ═══════ */
+#hero { height:100vh; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+
+.hero-bg { position:absolute; inset:0; z-index:1;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(107,26,42,.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 75% 30%, rgba(201,169,110,.06) 0%, transparent 50%),
+    linear-gradient(170deg, #1a0f07 0%, #0c0906 40%, #0a0607 100%);
+}
+/* Elegant table cloth texture */
+.hero-bg::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,169,110,.015) 80px, rgba(201,169,110,.015) 81px),
+    repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,169,110,.015) 80px, rgba(201,169,110,.015) 81px);
+}
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(12,9,6,.4) 0%, transparent 30%, transparent 60%, rgba(12,9,6,.9) 100%);
+}
+
+.hero-content { position:relative; z-index:5; text-align:center; }
+.hero-eyebrow { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:8px; color:var(--gold); text-transform:uppercase; font-weight:300; margin-bottom:28px; opacity:0; animation:fadeUp 1.2s ease .3s forwards; display:flex; align-items:center; justify-content:center; gap:20px; }
+.hero-eyebrow::before,.hero-eyebrow::after { content:''; display:inline-block; width:50px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+.hero-eyebrow::after { background:linear-gradient(90deg,var(--gold),transparent); }
+
+.hero-name { font-family:'Playfair Display',serif; font-weight:900; font-size:clamp(5rem,12vw,11rem); line-height:.85; letter-spacing:-3px; opacity:0; animation:blazeIn 1.5s cubic-bezier(.16,1,.3,1) .5s forwards; }
+.hero-name .hw { display:block; color:var(--cream); }
+.hero-name .italic { display:block; font-style:italic; font-weight:400; font-size:.6em; color:var(--gold); letter-spacing:2px; margin-top:8px; }
+
+.hero-sub { font-family:'EB Garamond',serif; font-style:italic; font-size:clamp(1.1rem,2vw,1.4rem); color:var(--muted); margin-top:28px; letter-spacing:1px; opacity:0; animation:fadeUp 1s ease 1s forwards; }
+
+.hero-ctas { display:flex; align-items:center; justify-content:center; gap:24px; margin-top:44px; opacity:0; animation:fadeUp 1s ease 1.3s forwards; }
+.cta-primary { font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:4px; padding:16px 44px; background:var(--gold); color:var(--ink); text-decoration:none; text-transform:uppercase; font-weight:400; transition:all .35s; }
+.cta-primary:hover { background:var(--gold2); box-shadow:0 0 40px rgba(201,169,110,.3); }
+.cta-ghost { font-family:'Montserrat',sans-serif; font-size:.65rem; letter-spacing:4px; padding:16px 44px; border:1px solid rgba(244,237,224,.25); color:var(--cream); text-decoration:none; text-transform:uppercase; font-weight:300; transition:all .35s; }
+.cta-ghost:hover { border-color:var(--gold); color:var(--gold); }
+
+.hero-scroll { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:12px; z-index:5; opacity:0; animation:fadeUp 1s ease 2s forwards; }
+.hs-label { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:5px; color:rgba(244,237,224,.3); }
+.hs-line { width:1px; height:60px; background:linear-gradient(180deg,rgba(201,169,110,.5),transparent); animation:scrollPulse 2s ease infinite; }
+@keyframes scrollPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+/* FLOATING DECO ELEMENTS */
+.hero-deco { position:absolute; z-index:3; pointer-events:none; }
+.deco-tl { top:18%; left:8%; opacity:0; animation:fadeIn 2s ease 1.5s forwards; }
+.deco-tr { top:22%; right:8%; opacity:0; animation:fadeIn 2s ease 1.7s forwards; }
+.deco-bl { bottom:18%; left:10%; opacity:0; animation:fadeIn 2s ease 1.9s forwards; }
+.deco-br { bottom:22%; right:10%; opacity:0; animation:fadeIn 2s ease 2.1s forwards; }
+.deco-line-v { width:1px; height:80px; background:linear-gradient(180deg,transparent,rgba(201,169,110,.3),transparent); }
+.deco-line-h { height:1px; width:80px; background:linear-gradient(90deg,transparent,rgba(201,169,110,.3),transparent); }
+.deco-corner { width:30px; height:30px; }
+.deco-corner.tl { border-top:1px solid rgba(201,169,110,.3); border-left:1px solid rgba(201,169,110,.3); }
+.deco-corner.tr { border-top:1px solid rgba(201,169,110,.3); border-right:1px solid rgba(201,169,110,.3); }
+.deco-corner.bl { border-bottom:1px solid rgba(201,169,110,.3); border-left:1px solid rgba(201,169,110,.3); }
+.deco-corner.br { border-bottom:1px solid rgba(201,169,110,.3); border-right:1px solid rgba(201,169,110,.3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:none} }
+@keyframes blazeIn { from{opacity:0;transform:translateY(50px) scale(.95);filter:blur(10px)} to{opacity:1;transform:none;filter:none} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+/* ═══════ GOLD DIVIDER ═══════ */
+.gold-divider { display:flex; align-items:center; justify-content:center; gap:24px; padding:0 64px; max-width:900px; margin:0 auto; }
+.gd-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--border2),transparent); }
+.gd-ornament { color:var(--gold); font-size:1.2rem; opacity:.6; }
+
+/* ═══════ SECTIONS ═══════ */
+.section-pad { padding:120px 64px; max-width:1400px; margin:0 auto; }
+.section-pad-full { padding:120px 0; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(36px); transition:opacity .9s ease, transform .9s ease; }
+.reveal.vis { opacity:1; transform:none; }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:opacity .9s ease, transform .9s ease; }
+.reveal-left.vis { opacity:1; transform:none; }
+.reveal-right { opacity:0; transform:translateX(40px); transition:opacity .9s ease, transform .9s ease; }
+.reveal-right.vis { opacity:1; transform:none; }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s} .d5{transition-delay:.5s}
+
+/* ═══════ PHILOSOPHY ═══════ */
+#philosophy { background:linear-gradient(180deg, var(--ink) 0%, #110b05 100%); }
+.phil-inner { max-width:1400px; margin:0 auto; padding:130px 64px; display:grid; grid-template-columns:1fr 1fr; gap:120px; align-items:center; }
+.phil-left {}
+.eyebrow { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:7px; color:var(--gold); text-transform:uppercase; font-weight:300; margin-bottom:20px; display:block; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,4vw,3.8rem); line-height:1.05; color:var(--cream); margin-bottom:0; }
+.section-title em { font-style:italic; color:var(--gold); }
+.phil-quote { margin-top:36px; padding:28px 32px; border-left:2px solid var(--gold); background:rgba(201,169,110,.04); }
+.phil-quote p { font-family:'EB Garamond',serif; font-style:italic; font-size:1.3rem; line-height:1.75; color:rgba(244,237,224,.75); }
+.phil-quote cite { display:block; margin-top:14px; font-family:'Montserrat',sans-serif; font-size:.55rem; letter-spacing:4px; color:var(--gold); font-weight:300; }
+.phil-right {}
+.phil-text { font-size:1.15rem; line-height:2; color:rgba(244,237,224,.6); margin-bottom:24px; }
+.phil-awards { display:flex; gap:40px; margin-top:44px; padding-top:40px; border-top:1px solid var(--border); }
+.award { text-align:center; }
+.award-num { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--gold); display:block; line-height:1; }
+.award-label { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:3px; color:rgba(244,237,224,.35); display:block; margin-top:8px; text-transform:uppercase; }
+
+/* ═══════ CUISINE ═══════ */
+#cuisine { background:var(--ink2); }
+.cuisine-header { text-align:center; margin-bottom:80px; }
+.dishes-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.dish-card { position:relative; overflow:hidden; aspect-ratio:3/4; }
+.dish-visual { position:absolute; inset:0; transition:transform .7s cubic-bezier(.25,.46,.45,.94); }
+.dish-card:hover .dish-visual { transform:scale(1.06); }
+/* Rich food photography simulations with CSS gradients */
+.dv-1 { background:linear-gradient(145deg,#1a0d05 0%,#2d1408 30%,#1a0800 60%,#0d0402 100%),
+  radial-gradient(circle at 50% 40%,rgba(180,100,40,.4) 0%,transparent 60%); }
+.dv-2 { background:linear-gradient(160deg,#0a0f0a 0%,#142010 30%,#0a1a08 60%,#060e05 100%),
+  radial-gradient(circle at 45% 45%,rgba(80,140,60,.3) 0%,transparent 55%); }
+.dv-3 { background:linear-gradient(135deg,#12080a 0%,#200d10 30%,#1a0a0c 60%,#0e0607 100%),
+  radial-gradient(circle at 55% 40%,rgba(160,60,80,.35) 0%,transparent 55%); }
+.dv-4 { background:linear-gradient(150deg,#100c04 0%,#1e1606 30%,#150e03 60%,#0c0802 100%),
+  radial-gradient(circle at 50% 45%,rgba(200,160,40,.3) 0%,transparent 55%); }
+.dv-5 { background:linear-gradient(140deg,#080c14 0%,#0d1420 30%,#0a1018 60%,#060a10 100%),
+  radial-gradient(circle at 50% 40%,rgba(60,100,180,.3) 0%,transparent 55%); }
+.dv-6 { background:linear-gradient(155deg,#120a04 0%,#201208 30%,#180d05 60%,#100803 100%),
+  radial-gradient(circle at 48% 42%,rgba(200,120,40,.35) 0%,transparent 55%); }
+/* Food item decorative overlays */
+.dish-visual::after {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,255,255,.04) 0%, transparent 40%),
+    linear-gradient(180deg,transparent 40%,rgba(12,9,6,.85) 100%);
+}
+/* Plate decoration */
+.dish-visual::before {
+  content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-55%);
+  width:55%; height:55%; border-radius:50%;
+  border:1px solid rgba(255,255,255,.04);
+  box-shadow:0 0 40px rgba(255,255,255,.03), inset 0 0 30px rgba(255,255,255,.02);
+}
+
+.dish-info { position:absolute; bottom:0; left:0; right:0; padding:28px 24px; z-index:2; }
+.dish-course { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:4px; color:var(--gold); text-transform:uppercase; font-weight:300; margin-bottom:6px; }
+.dish-name { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--cream); margin-bottom:6px; }
+.dish-desc { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.9rem; color:rgba(244,237,224,.45); line-height:1.5; }
+.dish-card:hover .dish-info { opacity:1; }
+.dish-price { position:absolute; top:24px; right:24px; font-family:'Playfair Display',serif; font-size:1rem; color:var(--gold); }
+
+/* Large feature card */
+.dish-card.large { grid-column:span 2; aspect-ratio:16/9; }
+.dish-card.large .dv-1 { background:linear-gradient(160deg,#1f1008 0%,#321808 30%,#200e05 70%,#120804 100%),radial-gradient(ellipse at 40% 50%,rgba(200,130,60,.3) 0%,transparent 55%),radial-gradient(ellipse at 70% 40%,rgba(150,80,30,.2) 0%,transparent 45%); }
+
+/* ═══════ EXPERIENCE ═══════ */
+#experience { background:var(--ink); }
+.exp-inner { max-width:1400px; margin:0 auto; padding:130px 64px; }
+.exp-header { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; margin-bottom:80px; }
+.exp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.exp-item { background:var(--ink); padding:48px 36px; transition:background .4s; position:relative; overflow:hidden; }
+.exp-item::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform .5s; }
+.exp-item:hover { background:rgba(201,169,110,.04); }
+.exp-item:hover::before { transform:scaleX(1); }
+.exp-icon { font-size:1.8rem; margin-bottom:20px; display:block; filter:sepia(1) brightness(.8); }
+.exp-name { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--cream); margin-bottom:12px; }
+.exp-desc { font-size:.95rem; line-height:1.85; color:rgba(244,237,224,.45); }
+.exp-detail { margin-top:20px; font-family:'Montserrat',sans-serif; font-size:.55rem; letter-spacing:3px; color:var(--gold); text-transform:uppercase; font-weight:300; }
+
+/* ═══════ TASTING MENU ═══════ */
+#menu { background:linear-gradient(180deg,#110b05,#0c0906); }
+.menu-inner { max-width:1200px; margin:0 auto; padding:130px 64px; }
+.menu-header { text-align:center; margin-bottom:80px; }
+.menu-subtitle { font-family:'EB Garamond',serif; font-style:italic; font-size:1.15rem; color:rgba(244,237,224,.45); margin-top:14px; }
+
+.menu-tabs { display:flex; justify-content:center; gap:0; margin-bottom:60px; border-bottom:1px solid var(--border); }
+.m-tab { font-family:'Montserrat',sans-serif; font-size:.6rem; letter-spacing:4px; color:rgba(244,237,224,.35); padding:14px 36px; cursor:pointer; text-transform:uppercase; font-weight:300; position:relative; transition:color .3s; border:none; background:none; }
+.m-tab.active { color:var(--gold); }
+.m-tab.active::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:1px; background:var(--gold); }
+
+.menu-list {}
+.menu-course { display:flex; align-items:start; justify-content:space-between; padding:28px 0; border-bottom:1px solid rgba(201,169,110,.08); gap:40px; transition:all .3s; }
+.menu-course:hover { padding-left:12px; }
+.mc-left { flex:1; }
+.mc-num { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:3px; color:rgba(201,169,110,.4); font-weight:300; display:block; margin-bottom:6px; }
+.mc-name { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--cream); margin-bottom:8px; }
+.mc-desc { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1rem; color:rgba(244,237,224,.45); line-height:1.6; }
+.mc-tags { display:flex; gap:8px; margin-top:10px; }
+.mc-tag { font-family:'Montserrat',sans-serif; font-size:.45rem; letter-spacing:2px; color:rgba(201,169,110,.5); border:1px solid rgba(201,169,110,.15); padding:3px 10px; text-transform:uppercase; }
+.mc-price { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--gold); white-space:nowrap; flex-shrink:0; }
+
+.menu-note { text-align:center; margin-top:50px; font-family:'EB Garamond',serif; font-style:italic; font-size:1rem; color:rgba(244,237,224,.3); }
+.menu-full-cta { text-align:center; margin-top:44px; }
+
+/* ═══════ PRESS ═══════ */
+#press { background:var(--ink); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.press-inner { max-width:1400px; margin:0 auto; padding:100px 64px; }
+.press-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:60px; }
+.press-item { background:var(--ink); padding:44px 36px; }
+.press-stars { color:var(--gold); font-size:.9rem; letter-spacing:4px; margin-bottom:20px; display:block; }
+.press-quote { font-family:'EB Garamond',serif; font-style:italic; font-size:1.1rem; line-height:1.8; color:rgba(244,237,224,.65); margin-bottom:20px; }
+.press-source { font-family:'Montserrat',sans-serif; font-size:.55rem; letter-spacing:4px; color:var(--gold); text-transform:uppercase; font-weight:300; }
+
+/* ═══════ RESERVATION ═══════ */
+#reservation {
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#180c06 0%,#1e0e08 50%,#140a05 100%);
+  border-top:1px solid var(--border);
+}
+#reservation::before {
+  content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,110,.06) 0%,transparent 70%);
+}
+.res-inner { max-width:800px; margin:0 auto; padding:140px 64px; text-align:center; position:relative; z-index:2; }
+.res-ornament { font-size:2rem; color:rgba(201,169,110,.2); letter-spacing:20px; margin-bottom:44px; display:block; }
+.res-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.05; color:var(--cream); margin-bottom:20px; }
+.res-title em { font-style:italic; color:var(--gold); }
+.res-text { font-family:'EB Garamond',serif; font-style:italic; font-size:1.1rem; color:rgba(244,237,224,.5); margin-bottom:50px; line-height:1.8; }
+.res-btns { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+.res-info { display:flex; justify-content:center; gap:60px; margin-top:60px; padding-top:50px; border-top:1px solid var(--border); }
+.ri { text-align:center; }
+.ri-label { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:4px; color:var(--gold); text-transform:uppercase; font-weight:300; display:block; margin-bottom:8px; }
+.ri-val { font-family:'Playfair Display',serif; font-size:1.1rem; color:rgba(244,237,224,.7); }
+
+/* ═══════ FOOTER ═══════ */
+footer { background:#080604; border-top:1px solid var(--border); padding:70px 64px 40px; }
+.foot-inner { max-width:1400px; margin:0 auto; }
+.foot-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+.foot-logo-area {}
+.foot-logo-name { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:900; color:var(--cream); letter-spacing:8px; }
+.foot-logo-sub { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:6px; color:var(--gold); font-weight:200; text-transform:uppercase; display:block; margin-top:4px; }
+.foot-tagline { font-family:'EB Garamond',serif; font-style:italic; font-size:.95rem; color:rgba(244,237,224,.3); margin-top:16px; line-height:1.7; max-width:260px; }
+.foot-col h5 { font-family:'Montserrat',sans-serif; font-size:.55rem; letter-spacing:5px; color:var(--gold); text-transform:uppercase; font-weight:300; margin-bottom:20px; }
+.foot-col ul { list-style:none; }
+.foot-col li { margin-bottom:12px; }
+.foot-col a { font-family:'Cormorant Garamond',serif; font-size:1rem; color:rgba(244,237,224,.4); text-decoration:none; transition:color .3s; }
+.foot-col a:hover { color:var(--gold); }
+.foot-bottom { border-top:1px solid var(--border); padding-top:28px; display:flex; justify-content:space-between; align-items:center; }
+.foot-copy { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:2px; color:rgba(244,237,224,.2); }
+.foot-chef-link { font-family:'Montserrat',sans-serif; font-size:.5rem; letter-spacing:2px; color:rgba(201,169,110,.4); text-decoration:none; transition:color .3s; }
+.foot-chef-link:hover { color:var(--gold); }
+
+@media(max-width:1024px) {
+  nav { padding:20px 28px; }
+  .nav-links { display:none; }
+  .phil-inner,.exp-inner,.menu-inner,.press-inner,.foot-top { padding-left:28px; padding-right:28px; }
+  .phil-inner { grid-template-columns:1fr; gap:50px; }
+  .exp-header { grid-template-columns:1fr; gap:30px; }
+  .exp-grid { grid-template-columns:1fr; }
+  .dishes-grid { grid-template-columns:1fr; }
+  .dish-card.large { grid-column:span 1; aspect-ratio:4/3; }
+  .press-grid { grid-template-columns:1fr; }
+  .foot-top { grid-template-columns:1fr 1fr; }
+  .res-inner { padding:80px 28px; }
+  .section-pad { padding:80px 28px; }
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div></div>
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-main">HAIWAVE</span>
+    <span class="nav-logo-sub">Ristorante Italiano</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#cuisine">Menu</a></li>
+    <li><a href="#experience">L'Experience</a></li>
+    <li><a href="#press">Critiques</a></li>
+    <li><a href="chef.html">Le Chef</a></li>
+  </ul>
+  <a class="nav-reserve" href="#reservation">Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative corners -->
+  <div class="hero-deco deco-tl">
+    <div class="deco-corner tl" style="width:50px;height:50px"></div>
+  </div>
+  <div class="hero-deco deco-tr">
+    <div class="deco-corner tr" style="width:50px;height:50px"></div>
+  </div>
+  <div class="hero-deco deco-bl">
+    <div class="deco-corner bl" style="width:50px;height:50px"></div>
+  </div>
+  <div class="hero-deco deco-br">
+    <div class="deco-corner br" style="width:50px;height:50px"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Hà Nội · Milano · Firenze</div>
+    <h1 class="hero-name">
+      <span class="hw">HAIWAVE</span>
+      <span class="italic">Ristorante</span>
+    </h1>
+    <p class="hero-sub">Nơi linh hồn Hà Nội chạm vào hơi thở của Italia</p>
+    <div class="hero-ctas">
+      <a href="#reservation" class="cta-primary">Đặt Bàn</a>
+      <a href="#cuisine" class="cta-ghost">Khám Phá Thực Đơn</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="hs-label">Scroll</span>
+    <div class="hs-line"></div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div class="phil-left">
+      <span class="eyebrow reveal">Notre Philosophie</span>
+      <h2 class="section-title reveal d1">Ẩm Thực<br>Là<br><em>Nghệ Thuật</em></h2>
+      <div class="phil-quote reveal d2">
+        <p>"Mỗi món ăn là một bài thơ. Mỗi thực khách là một người đọc xứng tầm. Và bếp của tôi — là nơi những bài thơ đó được viết ra bằng lửa, muối, và tình yêu."</p>
+        <cite>— Nguyễn Văn Hải, Bếp Trưởng Điều Hành</cite>
+      </div>
+    </div>
+    <div class="phil-right">
+      <p class="phil-text reveal">Tại HAIWAVE Ristorante, chúng tôi không chỉ nấu ăn — chúng tôi kể những câu chuyện bằng ngôn ngữ của hương vị. Mỗi nguyên liệu được tuyển chọn từ những vùng đất tốt nhất của Italy và Việt Nam, được chăm chút bởi đôi tay của một bậc thầy đã dành cả đời để hiểu rằng ẩm thực không có biên giới — chỉ có những tâm hồn đồng điệu.</p>
+      <p class="phil-text reveal d1">Từ đồi Tuscany đến bờ biển Amalfi, từ chợ Đồng Xuân đến ruộng muối Cà Ná — mỗi hành trình đều để lại dấu ấn trên thực đơn của chúng tôi, một thực đơn thay đổi theo mùa vì chúng tôi tôn trọng thiên nhiên như tôn trọng nghệ thuật.</p>
+      <div class="phil-awards reveal d2">
+        <div class="award">
+          <span class="award-num">3</span>
+          <span class="award-label">Sao Michelin</span>
+        </div>
+        <div class="award">
+          <span class="award-num">18</span>
+          <span class="award-label">Năm Bếp Trưởng</span>
+        </div>
+        <div class="award">
+          <span class="award-num">#1</span>
+          <span class="award-label">Asia's Best 50</span>
+        </div>
+        <div class="award">
+          <span class="award-num">47</span>
+          <span class="award-label">Giải Thưởng</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUISINE -->
+<section id="cuisine">
+  <div class="section-pad">
+    <div class="cuisine-header reveal">
+      <span class="eyebrow">La Cucina</span>
+      <h2 class="section-title">Nghệ Thuật<br>Trên <em>Từng Chiếc Đĩa</em></h2>
+    </div>
+  </div>
+  <div class="dishes-grid">
+    <div class="dish-card large reveal">
+      <div class="dish-visual dv-1"></div>
+      <div class="dish-info">
+        <div class="dish-course">Signature — Antipasto</div>
+        <div class="dish-name">Crudo di Tonno con Wasabi Hà Nội</div>
+        <div class="dish-desc">Cá ngừ đại dương tươi sống, miso trắng, dầu truffle đen, wasabi tự chế từ vùng cao Sapa</div>
+      </div>
+      <div class="dish-price">480.000₫</div>
+    </div>
+    <div class="dish-card reveal d1">
+      <div class="dish-visual dv-2"></div>
+      <div class="dish-info">
+        <div class="dish-course">Primo Piatto</div>
+        <div class="dish-name">Risotto ai Funghi Porcini</div>
+        <div class="dish-desc">Nấm porcini Ý nhập khẩu, parmesan 24 tháng, bơ Normandy, lá tía tô tươi</div>
+      </div>
+      <div class="dish-price">620.000₫</div>
+    </div>
+    <div class="dish-card reveal d2">
+      <div class="dish-visual dv-3"></div>
+      <div class="dish-info">
+        <div class="dish-course">Secondo</div>
+        <div class="dish-name">Filetto di Wagyu in Salsa di Phở</div>
+        <div class="dish-desc">Thăn bò Wagyu A5, nước dùng phở 12 giờ chiết xuất, marrow butter, hoa hồi Lạng Sơn</div>
+      </div>
+      <div class="dish-price">1.200.000₫</div>
+    </div>
+    <div class="dish-card reveal">
+      <div class="dish-visual dv-4"></div>
+      <div class="dish-info">
+        <div class="dish-course">Pasta</div>
+        <div class="dish-name">Tagliolini al Tartufo Bianco</div>
+        <div class="dish-desc">Pasta tươi tự làm, truffle trắng Alba, trứng gà đồi, parmesan Reggiano</div>
+      </div>
+      <div class="dish-price">850.000₫</div>
+    </div>
+    <div class="dish-card reveal d1">
+      <div class="dish-visual dv-5"></div>
+      <div class="dish-info">
+        <div class="dish-course">Pesce</div>
+        <div class="dish-name">Branzino al Sale con Lá Giang</div>
+        <div class="dish-desc">Cá vược muối hồng Himalaya, sauce lá giang miền Tây, cà chua Sicilia, dầu olive extra virgin</div>
+      </div>
+      <div class="dish-price">780.000₫</div>
+    </div>
+    <div class="dish-card reveal d2">
+      <div class="dish-visual dv-6"></div>
+      <div class="dish-info">
+        <div class="dish-course">Dolce</div>
+        <div class="dish-name">Tiramisu al Cà Phê Chồn</div>
+        <div class="dish-desc">Kopi Luwak đặc biệt, mascarpone Ý, savoiardi tự làm, cacao Valrhona, mứt cam Amalfi</div>
+      </div>
+      <div class="dish-price">320.000₫</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-inner">
+    <div class="exp-header">
+      <div class="reveal-left">
+        <span class="eyebrow">L'Experience</span>
+        <h2 class="section-title">Một Bữa Tối<br>Không Thể<br><em>Lãng Quên</em></h2>
+      </div>
+      <div class="reveal-right">
+        <p style="font-family:'EB Garamond',serif;font-style:italic;font-size:1.15rem;line-height:2;color:rgba(244,237,224,.5)">HAIWAVE không chỉ là một nhà hàng. Đây là một hành trình cảm xúc — nơi không khí, ánh sáng, âm nhạc, và từng nguyên liệu được chọn lựa với sự cẩn trọng của một nghệ nhân và tình yêu của một người mẹ.</p>
+      </div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-item reveal">
+        <span class="exp-icon">🍷</span>
+        <div class="exp-name">Cave à Vins Privée</div>
+        <p class="exp-desc">Hầm rượu riêng với hơn 2,400 chai từ 380 vùng đất trên thế giới. Sommelier riêng sẽ đồng hành cùng bạn trong hành trình ghép đôi vang-thức ăn hoàn hảo.</p>
+        <div class="exp-detail">2,400+ nhãn hiệu · Sommelier 5 sao</div>
+      </div>
+      <div class="exp-item reveal d1">
+        <span class="exp-icon">🕯️</span>
+        <div class="exp-name">Chef's Table</div>
+        <p class="exp-desc">8 chỗ ngồi đặc biệt ngay trước bếp — nơi bạn được chứng kiến nghệ thuật sáng tạo trực tiếp từ bàn tay của Bếp Trưởng Nguyễn Văn Hải. Thực đơn riêng, trải nghiệm duy nhất.</p>
+        <div class="exp-detail">Tối đa 8 khách · Đặt trước 3 tháng</div>
+      </div>
+      <div class="exp-item reveal d2">
+        <span class="exp-icon">🌹</span>
+        <div class="exp-name">Private Dining</div>
+        <p class="exp-desc">Phòng riêng tư cho các buổi tối đặc biệt — kỷ niệm, lãng mạn, hay họp mặt cao cấp. Được thiết kế bởi nhà thiết kế nội thất danh tiếng Patricia Urquiola.</p>
+        <div class="exp-detail">2–14 khách · Tùy chỉnh hoàn toàn</div>
+      </div>
+      <div class="exp-item reveal d1">
+        <span class="exp-icon">🎼</span>
+        <div class="exp-name">Live Musique</div>
+        <p class="exp-desc">Mỗi tối thứ Sáu và thứ Bảy, quartet nhạc cổ điển từ Nhạc viện Hà Nội sẽ tấu lên những giai điệu của Vivaldi, Puccini, và những sáng tác giao thoa Đông-Tây.</p>
+        <div class="exp-detail">Thứ 6 & 7 hàng tuần · 19:00–22:00</div>
+      </div>
+      <div class="exp-item reveal d2">
+        <span class="exp-icon">🌿</span>
+        <div class="exp-name">Vườn Thảo Mộc</div>
+        <p class="exp-desc">800m² vườn thảo mộc và rau củ tự canh tác ngay trong khuôn viên nhà hàng — nguồn cung cấp hơn 40% nguyên liệu tươi mỗi ngày, đảm bảo sự thuần khiết tuyệt đối.</p>
+        <div class="exp-detail">40+ loại thảo mộc · Farm-to-table</div>
+      </div>
+      <div class="exp-item reveal d3">
+        <span class="exp-icon">🎁</span>
+        <div class="exp-name">Atelier Culinaire</div>
+        <p class="exp-desc">Lớp học nấu ăn bí mật — nơi Bếp Trưởng chia sẻ bí quyết và triết lý ẩm thực với tối đa 6 học viên. Một trải nghiệm được săn đón nhất Hà Nội.</p>
+        <div class="exp-detail">Tối đa 6 học viên · Hàng tháng</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TASTING MENU -->
+<section id="menu">
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <span class="eyebrow">Degustazione</span>
+      <h2 class="section-title">Thực Đơn Thưởng Thức</h2>
+      <p class="menu-subtitle">Hành trình 9 món — 3 giờ — một đời nhớ mãi</p>
+    </div>
+
+    <div class="menu-tabs reveal d1">
+      <button class="m-tab active">Menu Stagionale</button>
+      <button class="m-tab">Menu Truffle</button>
+      <button class="m-tab">Menu Vegetariano</button>
+    </div>
+
+    <div class="menu-list">
+      <div class="menu-course reveal">
+        <div class="mc-left">
+          <span class="mc-num">I · Benvenuto</span>
+          <div class="mc-name">Amuse-bouche della Stagione</div>
+          <p class="mc-desc">Ba món khai vị một miếng — hương thơm của mùa, được chế tác bởi đôi tay nghệ nhân</p>
+          <div class="mc-tags"><span class="mc-tag">Signature</span><span class="mc-tag">Seasonal</span></div>
+        </div>
+        <div class="mc-price">—</div>
+      </div>
+      <div class="menu-course reveal d1">
+        <div class="mc-left">
+          <span class="mc-num">II · Antipasto</span>
+          <div class="mc-name">Carpaccio di Wagyu con Tartufo</div>
+          <p class="mc-desc">Bò Wagyu thái lát mỏng như giấy, truffle đen Périgord, dầu olive Monini, lá arugula tươi, muối hồng fleur de sel</p>
+          <div class="mc-tags"><span class="mc-tag">Wagyu A5</span><span class="mc-tag">Truffle Noir</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal d2">
+        <div class="mc-left">
+          <span class="mc-num">III · Zuppa</span>
+          <div class="mc-name">Bisque di Aragosta con Lemongrass Phu Quoc</div>
+          <p class="mc-desc">Bisque tôm hùm đặc sánh, sả Phú Quốc, gừng già, kem tươi Normandy, dầu tôm hùm tự chiết</p>
+          <div class="mc-tags"><span class="mc-tag">Lobster</span><span class="mc-tag">Phu Quoc</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal">
+        <div class="mc-left">
+          <span class="mc-num">IV · Pasta</span>
+          <div class="mc-name">Tagliatelle al Ragù di Cinghiale</div>
+          <p class="mc-desc">Tagliatelle tươi tự làm từ lúa mì semolina, thịt heo rừng hầm 8 tiếng, rượu vang đỏ Barolo, hương thảo, quế</p>
+          <div class="mc-tags"><span class="mc-tag">Handmade Pasta</span><span class="mc-tag">Wild Boar</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal d1">
+        <div class="mc-left">
+          <span class="mc-num">V · Risotto</span>
+          <div class="mc-name">Risotto Nero con Gamberi Sapa</div>
+          <p class="mc-desc">Risotto mực đen, tôm nước ngọt Sapa, mực ống tươi, nước dùng cá biển, parmesan 36 tháng</p>
+          <div class="mc-tags"><span class="mc-tag">Seafood</span><span class="mc-tag">Sapa Special</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal d2">
+        <div class="mc-left">
+          <span class="mc-num">VI · Pre-main</span>
+          <div class="mc-name">Sorbetto al Limone e Gừng</div>
+          <p class="mc-desc">Sorbet chanh Sicily và gừng Hưng Yên — làm sạch vị giác, chuẩn bị tâm hồn cho hồi kết</p>
+          <div class="mc-tags"><span class="mc-tag">Palate Cleanser</span></div>
+        </div>
+        <div class="mc-price">—</div>
+      </div>
+      <div class="menu-course reveal">
+        <div class="mc-left">
+          <span class="mc-num">VII · Principale</span>
+          <div class="mc-name">Piccione Arrosto con Salsa di Hoisin</div>
+          <p class="mc-desc">Chim bồ câu nướng củi, sauce hoisin thủ công, khoai lang tím Đà Lạt confitée, jus rượu vang đỏ, lá nguyệt quế</p>
+          <div class="mc-tags"><span class="mc-tag">Heritage Pigeon</span><span class="mc-tag">Signature</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal d1">
+        <div class="mc-left">
+          <span class="mc-num">VIII · Formaggi</span>
+          <div class="mc-name">Selezione di Formaggi Italiani</div>
+          <p class="mc-desc">Bộ sưu tập 5 loại phô mai Ý thượng hạng — Parmigiano, Gorgonzola, Pecorino, Burrata tươi, Taleggio — cùng mứt figs và hạt walnut</p>
+          <div class="mc-tags"><span class="mc-tag">5 Fromages</span><span class="mc-tag">Italian Import</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+      <div class="menu-course reveal d2">
+        <div class="mc-left">
+          <span class="mc-num">IX · Dolce</span>
+          <div class="mc-name">Opera al Cacao e Cà Phê Chồn</div>
+          <p class="mc-desc">Bánh Opera cacao Valrhona 72%, Kopi Luwak espresso, caramel bơ muối Bretagne, vàng lá 24K trang trí</p>
+          <div class="mc-tags"><span class="mc-tag">Gold Leaf</span><span class="mc-tag">Kopi Luwak</span></div>
+        </div>
+        <div class="mc-price">Incl.</div>
+      </div>
+    </div>
+
+    <p class="menu-note reveal">Giá trọn bộ: <strong style="color:var(--gold);font-size:1.3rem">3.800.000₫</strong> / người · Kết đôi rượu vang: thêm 2.200.000₫ / người</p>
+    <div class="menu-full-cta reveal d1">
+      <a href="#reservation" class="cta-primary" style="display:inline-block">Đặt Bàn Ngay</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section id="press">
+  <div class="press-inner">
+    <div class="reveal" style="text-align:center">
+      <span class="eyebrow">Critiques & Reconnaissances</span>
+      <h2 class="section-title">Thế Giới <em>Nói Gì</em></h2>
+    </div>
+    <div class="press-grid">
+      <div class="press-item reveal">
+        <span class="press-stars">★★★</span>
+        <p class="press-quote">"Nguyễn Văn Hải đã làm điều mà không ai nghĩ có thể làm được — đưa linh hồn của hai nền ẩm thực vĩ đại nhất thế giới vào cùng một đĩa ăn mà không để cái nào bị mất đi. Đây là thiên tài."</p>
+        <div class="press-source">Michelin Guide Asia 2024</div>
+      </div>
+      <div class="press-item reveal d1">
+        <span class="press-stars">★★★★★</span>
+        <p class="press-quote">"Bữa tối tại HAIWAVE là một trong những trải nghiệm ẩm thực đáng nhớ nhất trong 30 năm viết báo của tôi. Nếu phải chọn một nhà hàng để ăn bữa cuối cùng trong đời — tôi sẽ chọn nơi này."</p>
+        <div class="press-source">The Guardian · Jonathan Gold Award</div>
+      </div>
+      <div class="press-item reveal d2">
+        <span class="press-stars">★★★★★</span>
+        <p class="press-quote">"#1 Asia's Best 50 Restaurants không phải ngẫu nhiên. Đây là đỉnh cao của ẩm thực châu Á — một bậc thầy người Việt viết lại lịch sử ẩm thực Italy từ Hà Nội."</p>
+        <div class="press-source">Asia's 50 Best Restaurants 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="res-inner">
+    <span class="res-ornament reveal">✦ ✦ ✦</span>
+    <h2 class="res-title reveal d1">Dành Một Tối<br>Cho <em>Nghệ Thuật</em></h2>
+    <p class="res-text reveal d2">Bàn tại HAIWAVE được đặt trước trung bình 6 tuần. Chef's Table — 3 tháng. Chúng tôi trân trọng từng vị khách như người bạn đặc biệt.</p>
+    <div class="res-btns reveal d3">
+      <a href="tel:+84248889999" class="cta-primary">Gọi Đặt Bàn</a>
+      <a href="mailto:reserve@haiwave.com" class="cta-ghost">Email Trực Tiếp</a>
+    </div>
+    <div class="res-info reveal d4">
+      <div class="ri">
+        <span class="ri-label">Địa Chỉ</span>
+        <div class="ri-val">47 Phan Đình Phùng, Hà Nội</div>
+      </div>
+      <div class="ri">
+        <span class="ri-label">Giờ Mở Cửa</span>
+        <div class="ri-val">Thứ 3 – Chủ Nhật · 18:00 – 23:00</div>
+      </div>
+      <div class="ri">
+        <span class="ri-label">Hotline</span>
+        <div class="ri-val">+84 24 8889 9999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-logo-area">
+        <div class="foot-logo-name">HAIWAVE</div>
+        <span class="foot-logo-sub">Ristorante Italiano · Hà Nội</span>
+        <p class="foot-tagline">Nơi linh hồn Hà Nội chạm vào hơi thở của Italia — một bữa tối, một đời nhớ mãi.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Nhà Hàng</h5>
+        <ul>
+          <li><a href="#philosophy">Triết Lý</a></li>
+          <li><a href="#cuisine">Thực Đơn</a></li>
+          <li><a href="#experience">L'Experience</a></li>
+          <li><a href="#press">Giải Thưởng</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Đặc Biệt</h5>
+        <ul>
+          <li><a href="#">Chef's Table</a></li>
+          <li><a href="#">Private Dining</a></li>
+          <li><a href="#">Atelier Culinaire</a></li>
+          <li><a href="#">Sự Kiện Riêng</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Liên Hệ</h5>
+        <ul>
+          <li><a href="#">47 Phan Đình Phùng, HN</a></li>
+          <li><a href="tel:+84248889999">+84 24 8889 9999</a></li>
+          <li><a href="mailto:reserve@haiwave.com">reserve@haiwave.com</a></li>
+          <li><a href="chef.html">Gặp Gỡ Bếp Trưởng</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2024 HAIWAVE RISTORANTE ITALIANO. ALL RIGHTS RESERVED.</span>
+      <a href="chef.html" class="foot-chef-link">Profile Bếp Trưởng Nguyễn Văn Hải →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.dish-card,.exp-item,.press-item,.menu-course').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(3)';cur.style.opacity='.4';curR.style.width='50px';curR.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.opacity='1';curR.style.width='32px';curR.style.height='32px'});
+});
+
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{ nav.classList.toggle('scrolled',window.scrollY>80); });
+
+// REVEAL
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');ro.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
+
+// MENU TABS
+document.querySelectorAll('.m-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.m-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// PARALLAX HERO BG
+window.addEventListener('scroll',()=>{
+  const bg=document.querySelector('.hero-bg');
+  if(bg) bg.style.transform=`translateY(${window.scrollY*.3}px)`;
+});
+</script>
+</body>
+</html>
